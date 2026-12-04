@@ -156,6 +156,21 @@ Joi.attempt('x', Joi.number()); // throws error
 const result = Joi.attempt('4', Joi.number()); // result -> 4
 ```
 
+### `build(description)`
+
+Rebuilds a schema from the description returned by [`any.describe()`](#anydescribe).
+
+```js
+const description = Joi.string().min(3).required().describe();
+const schema = Joi.build(description);
+
+schema.validate('abc').error;      // undefined
+schema.validate('ab').error;       // ValidationError
+```
+
+For descriptions that use a custom type, call `build()` on the Joi instance that defines that type.
+This method is not available in the browser bundle.
+
 ### `cache.provision([options])`
 
 Provisions a simple LRU cache for caching simple inputs (`undefined`, `null`, strings, numbers, and
