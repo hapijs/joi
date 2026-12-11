@@ -1173,6 +1173,28 @@ describe('string', () => {
             ]);
 
         });
+
+        it('validates dataUri strings without a media type or parameters', () => {
+
+            const rule = Joi.string().dataUri();
+            Helper.validate(rule, [
+                ['data:,Hello%2C%20World!', true],
+                ['data:,', true],
+                ['data:text/html,%3Ch1%3EHello%2C%20World!%3C%2Fh1%3E', true],
+                ['data:text/plain,Hello', true],
+                ['data:;base64,SGVsbG8=', true],
+                ['data:;charset=utf-8,Hello', true],
+                ['DATA:text/plain;base64,SGVsbG8=', true],
+                ['data:text/plain;charset=utf-8;base64,SGVsbG8=', true],
+                ['data:text/plain;foo="a b",Hello', true],
+                ['data:text/html;charset=,%3Ch1%3EHello!%3C%2Fh1%3E', false, '"value" must be a valid dataUri string'],
+                ['data:text/plain;,Hello', false, '"value" must be a valid dataUri string'],
+                ['data:text/plain;charset=utf-8;base64,####', false, '"value" must be a valid dataUri string'],
+                ['data:text/plain;BASE64,####', false, '"value" must be a valid dataUri string'],
+                ['data:text/plain', false, '"value" must be a valid dataUri string'],
+                ['not-a-data-uri', false, '"value" must be a valid dataUri string']
+            ]);
+        });
     });
 
     describe('describe()', () => {
