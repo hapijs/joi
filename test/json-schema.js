@@ -29,7 +29,7 @@ describe('jsonSchema', () => {
             });
         });
 
-        it('represents conditional schema with only then as anyOf', () => {
+        it('represents a string then branch and fallback as anyOf', () => {
 
             Helper.validateJsonSchema(Joi.any().when('a', { is: 1, then: Joi.string() }), {
                 anyOf: [
@@ -39,7 +39,7 @@ describe('jsonSchema', () => {
             });
         });
 
-        it('represents conditional schema with only otherwise as anyOf', () => {
+        it('represents a number otherwise branch and fallback as anyOf', () => {
 
             Helper.validateJsonSchema(Joi.any().when('a', { is: 1, otherwise: Joi.number() }), {
                 anyOf: [
@@ -104,16 +104,6 @@ describe('jsonSchema', () => {
             });
         });
 
-        it('represents conditional schema with string then as anyOf', () => {
-
-            Helper.validateJsonSchema(Joi.any().when('a', { is: 1, then: Joi.string() }), {
-                anyOf: [
-                    { type: 'string', minLength: 1 },
-                    {}
-                ]
-            });
-        });
-
         it('represents conditional schema with string min length then as anyOf', () => {
 
             Helper.validateJsonSchema(Joi.string().when('a', { is: 1, then: Joi.string().min(5) }), {
@@ -130,16 +120,6 @@ describe('jsonSchema', () => {
                 anyOf: [
                     { enum: ['a', 'b'], type: 'string', description: 'd' },
                     { enum: ['a', 'b'], type: 'string' }
-                ]
-            });
-        });
-
-        it('represents conditional schema with number otherwise as anyOf', () => {
-
-            Helper.validateJsonSchema(Joi.any().when('a', { is: 1, otherwise: Joi.number() }), {
-                anyOf: [
-                    { type: 'number' },
-                    {}
                 ]
             });
         });
