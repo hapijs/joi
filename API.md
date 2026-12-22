@@ -505,6 +505,10 @@ Allows values where:
 Note that this list of allowed values is in *addition* to any other permitted values.
 To create an exclusive list of values, see [`any.valid(value)`](#anyvalidvalues---aliases-equal).
 
+When an allowed value matches, validation skips the remaining type and rule checks. For example,
+`Joi.string().min(3).allow('', null)` accepts an empty string and `null` as well as strings with at
+least three characters.
+
 ```js
 const schema = {
     a: Joi.any().allow('a'),
@@ -1101,6 +1105,10 @@ const schema = Joi.number().unit('milliseconds');
 
 Adds the provided values into the allowed values list and marks them as the only valid values allowed where:
 - `values` - one or more allowed values which can be of any type and will be matched against the validated value before applying any other rules. Supports [references](#refkey-options) and [in-references](#inref-options). If the first value is [`Joi.override`](#override), will override any previously set values. If the only value is [`Joi.override`](#override), will also remove the `only` flag from the schema.
+
+As with `any.allow()`, a matching value skips the remaining type and rule checks.
+For example, `Joi.string().valid('', null).min(3)` accepts an empty string and `null`, but rejects
+all other values, even strings that meet the minimum length.
 
 ```js
 const schema = {
