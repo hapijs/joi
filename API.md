@@ -4471,7 +4471,7 @@ Additional local context properties:
 ```ts
 {
     name: undefined, // Undefined since the regular expression has no name
-    pattern: string // Regular expression
+    regex: RegExp // Regular expression used for the match
 }
 ```
 
@@ -4483,7 +4483,7 @@ Additional local context properties:
 ```ts
 {
     name: string, // Name of the regular expression
-    pattern: string // Regular expression
+    regex: RegExp // Regular expression used for the match
 }
 ```
 
@@ -4495,7 +4495,7 @@ Additional local context properties:
 ```ts
 {
     name: undefined, // Undefined since the regular expression has no name
-    pattern: string // Regular expression
+    regex: RegExp // Regular expression used for the match
 }
 ```
 
@@ -4507,7 +4507,7 @@ Additional local context properties:
 ```ts
 {
     name: string, // Name of the regular expression
-    pattern: string // Regular expression
+    regex: RegExp // Regular expression used for the match
 }
 ```
 
