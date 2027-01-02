@@ -2305,5 +2305,24 @@ describe('jsonSchema', () => {
 
             Helper.validateJsonSchema(Joi.link(), {});
         });
+
+        it('represents Joi.link() to the root schema itself', () => {
+
+            Helper.validateJsonSchema(Joi.object({
+                name: Joi.string().required(),
+                children: Joi.array().items(Joi.link('/'))
+            }), {
+                type: 'object',
+                properties: {
+                    name: { type: 'string', minLength: 1 },
+                    children: {
+                        type: 'array',
+                        items: { $ref: '#' }
+                    }
+                },
+                required: ['name'],
+                additionalProperties: false
+            });
+        });
     });
 });
